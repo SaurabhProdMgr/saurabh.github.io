@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saurabh Shah — Product Leader</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1a1714;
+    --ink-muted: #6b6560;
+    --ink-faint: #b0aaa5;
+    --paper: #f7f4ef;
+    --paper-warm: #eeebe4;
+    --accent: #c4421a;
+    --accent-light: #f0e8e3;
+    --rule: #ddd9d2;
+    --serif: 'DM Serif Display', Georgia, serif;
+    --sans: 'DM Sans', system-ui, sans-serif;
+  }
+
+  html { font-size: 16px; scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-weight: 300;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── Layout ── */
+  .site-wrap {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  /* ── Header ── */
+  header {
+    padding: 4rem 0 3rem;
+    border-bottom: 1px solid var(--rule);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2rem;
+    align-items: end;
+  }
+
+  .header-eyebrow {
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+  }
+
+  .header-name {
+    font-family: var(--serif);
+    font-size: clamp(2.8rem, 6vw, 4.5rem);
+    line-height: 1.05;
+    color: var(--ink);
+    font-weight: normal;
+  }
+
+  .header-title {
+    font-size: 1rem;
+    color: var(--ink-muted);
+    margin-top: 0.75rem;
+    font-weight: 300;
+  }
+
+  .header-meta {
+    text-align: right;
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+    line-height: 1.9;
+  }
+
+  .header-meta a {
+    color: var(--accent);
+    text-decoration: none;
+    display: block;
+  }
+
+  .header-meta a:hover { text-decoration: underline; }
+
+  /* ── Nav ── */
+  nav {
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--rule);
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  nav a {
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+
+  nav a:hover { color: var(--ink); }
+
+  /* ── Section headings ── */
+  .section {
+    padding: 4rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .section:last-of-type { border-bottom: none; }
+
+  .section-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 2.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+  }
+
+  /* ── Summary ── */
+  .summary-text {
+    font-family: var(--serif);
+    font-size: clamp(1.2rem, 2.5vw, 1.55rem);
+    line-height: 1.6;
+    color: var(--ink);
+    font-weight: normal;
+    max-width: 680px;
+  }
+
+  .summary-text em {
+    color: var(--accent);
+    font-style: italic;
+  }
+
+  /* ── Impact numbers ── */
+  .impact-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-top: 3rem;
+  }
+
+  .impact-cell {
+    background: var(--paper);
+    padding: 1.5rem;
+  }
+
+  .impact-num {
+    font-family: var(--serif);
+    font-size: 2.2rem;
+    line-height: 1;
+    color: var(--accent);
+  }
+
+  .impact-desc {
+    font-size: 0.75rem;
+    color: var(--ink-muted);
+    margin-top: 0.4rem;
+    line-height: 1.4;
+  }
+
+  /* ── Role block ── */
+  .role-block {
+    margin-bottom: 3.5rem;
+  }
+
+  .role-block:last-child { margin-bottom: 0; }
+
+  .role-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .role-title {
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    font-weight: normal;
+    color: var(--ink);
+  }
+
+  .role-period {
+    font-size: 0.75rem;
+    color: var(--ink-faint);
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+  }
+
+  .role-summary {
+    font-size: 0.9rem;
+    color: var(--ink-muted);
+    margin-bottom: 1.5rem;
+    max-width: 620px;
+  }
+
+  /* ── Project cards ── */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .project-card {
+    background: var(--paper);
+    padding: 1.25rem 1.5rem;
+    transition: background 0.15s;
+  }
+
+  .project-card:hover { background: var(--paper-warm); }
+
+  .project-tag {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--accent-light);
+    padding: 2px 8px;
+    border-radius: 2px;
+    margin-bottom: 0.6rem;
+  }
+
+  .project-name {
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    font-weight: normal;
+    line-height: 1.3;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+  }
+
+  .project-desc {
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+    line-height: 1.6;
+  }
+
+  .project-result {
+    margin-top: 0.75rem;
+    font-size: 0.78rem;
+    color: var(--ink);
+    font-weight: 400;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .project-result::before {
+    content: '→ ';
+    color: var(--accent);
+  }
+
+  /* ── Strengths ── */
+  .strengths-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .strength-item {
+    padding-left: 1rem;
+    border-left: 2px solid var(--accent);
+  }
+
+  .strength-name {
+    font-weight: 500;
+    font-size: 0.9rem;
+    margin-bottom: 0.25rem;
+    color: var(--ink);
+  }
+
+  .strength-desc {
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+    line-height: 1.6;
+  }
+
+  /* ── Footer ── */
+  footer {
+    padding: 2.5rem 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.75rem;
+    color: var(--ink-faint);
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  footer a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  footer a:hover { text-decoration: underline; }
+
+  /* ── Animations ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-up {
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards;
+  }
+
+  .fade-up:nth-child(1) { animation-delay: 0.05s; }
+  .fade-up:nth-child(2) { animation-delay: 0.15s; }
+  .fade-up:nth-child(3) { animation-delay: 0.25s; }
+  .fade-up:nth-child(4) { animation-delay: 0.35s; }
+
+  /* ── Responsive ── */
+  @media (max-width: 600px) {
+    header { grid-template-columns: 1fr; }
+    .header-meta { text-align: left; }
+    nav { flex-wrap: wrap; gap: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="site-wrap">
+
+  <!-- Header -->
+  <header>
+    <div>
+      <p class="header-eyebrow">Product Portfolio</p>
+      <h1 class="header-name">Saurabh<br>Shah</h1>
+      <p class="header-title">Group Product Manager, Business Foundations · Contentful · Berlin</p>
+    </div>
+    <div class="header-meta">
+      <a href="mailto:saurabh.shah@contentful.com">saurabh.shah@contentful.com</a>
+      <a href="https://linkedin.com/in/saurabhshah" target="_blank">LinkedIn ↗</a>
+      <span>Berlin, Germany</span>
+      <span style="margin-top:0.5rem; display:block;">References & artifacts on request</span>
+    </div>
+  </header>
+
+  <!-- Nav -->
+  <nav>
+    <a href="#about">About</a>
+    <a href="#gpm">GPM Role</a>
+    <a href="#spm">SPM Role</a>
+    <a href="#strengths">Strengths</a>
+  </nav>
+
+  <!-- About -->
+  <section class="section" id="about">
+    <p class="section-label">About</p>
+    <p class="summary-text">
+      Systems-oriented product leader focused on <em>enterprise readiness</em>, governance, observability, and platform foundations — building the infrastructure that lets composable content platforms scale safely and reliably.
+    </p>
+
+    <div class="impact-row">
+      <div class="impact-cell fade-up">
+        <div class="impact-num">$4.8M</div>
+        <div class="impact-desc">Usage-overage revenue protected in FY25 via pipeline stabilisation &amp; SOX compliance</div>
+      </div>
+      <div class="impact-cell fade-up">
+        <div class="impact-num">$2.4M+</div>
+        <div class="impact-desc">ARR unlocked via cloud audit log streaming (Home Depot, Kraft Heinz, DocuSign)</div>
+      </div>
+      <div class="impact-cell fade-up">
+        <div class="impact-num">3 PMs</div>
+        <div class="impact-desc">Direct-report team across monetization, admin platform, and observability</div>
+      </div>
+      <div class="impact-cell fade-up">
+        <div class="impact-num">6 Pillars</div>
+        <div class="impact-desc">Business Foundations group: governance, observability, monetization, admin, ExO, agents</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GPM Role -->
+  <section class="section" id="gpm">
+    <p class="section-label">Group Product Manager — Business Foundations</p>
+
+    <div class="role-block">
+      <div class="role-header">
+        <h2 class="role-title">Strategy &amp; Group Leadership</h2>
+        <span class="role-period">FY26 – Present</span>
+      </div>
+      <p class="role-summary">Authored the multi-year group vision and pillar strategy. Manages three direct-report PMs; acts as systems integrator across enterprise-critical, multi-team initiatives.</p>
+
+      <div class="projects-grid">
+        <div class="project-card">
+          <span class="project-tag">Vision</span>
+          <p class="project-name">Business Foundations Vision FY28–FY29</p>
+          <p class="project-desc">Defined the six-pillar structure and FY29 exit targets anchoring planning across multiple engineering teams. Aligned with CTO and CPO ahead of broader leadership circulation.</p>
+          <p class="project-result">Translated into concrete FY26 and FY27 group plans with goals, initiatives, and KPIs</p>
+        </div>
+        <div class="project-card">
+          <span class="project-tag">People</span>
+          <p class="project-name">Team Building &amp; Org Design</p>
+          <p class="project-desc">Ran FY26 performance reviews, promotion proposals, and compensation planning. Onboarded a new PM into the Hejo monetization seat with a 6-month roadmap handoff.</p>
+          <p class="project-result">Acted as interim PM on Team Hejo — shipped suspension flow and P&amp;P v4 continuation</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="role-block">
+      <div class="role-header">
+        <h2 class="role-title">Enterprise Governance &amp; Observability</h2>
+      </div>
+      <p class="role-summary">Strategic direction for access control, audit infrastructure, and enterprise IdP integrations that unlock security-conscious enterprise deals.</p>
+
+      <div class="projects-grid">
+        <div class="project-card">
+          <span class="project-tag">Observability</span>
+          <p class="project-name">Enterprise Observability Platform</p>
+          <p class="project-desc">Provided strategic direction for multi-cloud audit log streaming and near-real-time audit logs. Unlocked enterprise SIEM integrations.</p>
+          <p class="project-result">Aligned CTO/CPO on long-term observability bet; approved BRD/PRD scope</p>
+        </div>
+        <div class="project-card">
+          <span class="project-tag">Access Control</span>
+          <p class="project-name">Granular Environment Permissions &amp; Org-Scoped CMA Tokens</p>
+          <p class="project-desc">Led the roadmap for fine-grained access control on Team Ahoy. Addressed a recurring enterprise procurement blocker around least-privilege access.</p>
+          <p class="project-result">Shipped org-scoped tokens replacing a class of long-standing security workarounds</p>
+        </div>
+        <div class="project-card">
+          <span class="project-tag">Enterprise</span>
+          <p class="project-name">3rd-Party Authentication Provider Support</p>
+          <p class="project-desc">Drove the BRD and cross-team dependency coordination for IdP support.</p>
+          <p class="project-result">Unlocked strategic deals with Mercedes and Allianz blocked on IdP requirements</p>
+        </div>
+        <div class="project-card">
+          <span class="project-tag">AI</span>
+          <p class="project-name">AI Governance</p>
+          <p class="project-desc">Shaped discovery and BRD scope for governance of AI agents inside the platform. Framed the problem space across policy, audit, and control.</p>
+          <p class="project-result">Became a foundational FY27 initiative</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="role-block">
+      <div class="role-header">
+        <h2 class="role-title">Admin, Compliance &amp; Accessibility</h2>
+      </div>
+      <p class="role-summary">Internal platform modernisation and audit-readiness work that reduces operational risk and meets privacy and accessibility obligations.</p>
+
+      <div class="projects-grid">
+        <div class="project-card">
+          <span class="project-tag">Admin</span>
+          <p class="project-name">Compliant Admin Platform (Team CAP)</p>
+          <p class="project-desc">Authored the charter and PRD for an internal admin platform replacing legacy tooling. Migrated three high-risk Gatekeeper workflows onto Retool with proper audit and access controls.</p>
+          <p class="project-result">Shipped customer data deletion app to meet privacy obligations</p>
+        </div>
+        <div class="project-card">
+          <span class="project-tag">Compliance</span>
+          <p class="project-name">Accessibility Remediation &amp; Audit Readiness</p>
+          <p class="project-desc">Reviewed PRD and led audit-driven prioritisation across teams. Sequenced remediation work to meet upcoming external accessibility audit timelines.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="role-block">
+      <div class="role-header">
+        <h2 class="role-title">Performance, Scale &amp; Bulk Operations</h2>
+      </div>
+      <p class="role-summary">Cross-team initiatives addressing the largest classes of enterprise complaints around content volume, app performance, and manual operational overhead.</p>
+
+      <div class="projects-grid">
+        <div class="project-card">
+          <span class="project-tag">Performance</span>
+          <p class="project-name">Scalable &amp; Performant Web App</p>
+          <p class="project-desc">Co-authored cross-team initiative spanning four engineering teams. Introduced cursor-based pagination and a dedicated rate-limit bucket for web-app traffic.</p>
+          <p class="project-result">Addressed the largest class of "app feels slow" complaints from enterprise customers</p>
+        </div>
+        <div class="project-card">
+          <span class="project-tag">Enterprise Ops</span>
+          <p class="project-name">Volume Content Ops v2 — Bulk Asset Import / Update / Export</p>
+          <p class="project-desc">Took over and delivered an enterprise-priority bulk operations initiative. Coordinated delivery across asset and CMA teams.</p>
+          <p class="project-result">Replaced error-prone scripted integrations at large customers with coherent bulk asset workflows</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="role-block">
+      <div class="role-header">
+        <h2 class="role-title">Monetization &amp; Internationalisation</h2>
+      </div>
+      <p class="role-summary">Localisation and billing work shipped as part of Fall Launch 2025, expanding Contentful's footprint in EU markets.</p>
+
+      <div class="projects-grid">
+        <div class="project-card">
+          <span class="project-tag">Localisation</span>
+          <p class="project-name">Localized Transactional Emails (FR/DE)</p>
+          <p class="project-desc">Authored PRD; shipped as part of Fall Launch 2025. Removed a long-standing friction point for non-English-first customers.</p>
+          <p class="project-result">Supported EU market expansion</p>
+        </div>
+        <div class="project-card">
+          <span class="project-tag">Localisation</span>
+          <p class="project-name">Web App &amp; Help Center Localisation (FR/DE)</p>
+          <p class="project-desc">Drove the rollout for Fall Launch 2025 and planned the next wave of languages. First end-to-end localisation of the product surface.</p>
+          <p class="project-result">Set the pattern for future language rollouts</p>
+        </div>
+        <div class="project-card">
+          <span class="project-tag">Billing</span>
+          <p class="project-name">P&amp;P v4 Implementation</p>
+          <p class="project-desc">Co-authored continuation PRD with the Hejo PM. Shipped self-service cancellation, v3→v4 Lite migration, and EUR billing support.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPM Role -->
+  <section class="section" id="spm">
+    <p class="section-label">Senior Product Manager — Team Moi / Platform Insights</p>
+
+    <div class="role-block">
+      <div class="role-header">
+        <h2 class="role-title">Audit Logs Platform</h2>
+        <span class="role-period">Pre-GPM</span>
+      </div>
+      <p class="role-summary">Built the audit logs platform from beta through enterprise-ready GA — the compliance foundation that today underpins enterprise security reviews and SIEM integrations.</p>
+
+      <div class="projects-grid">
+        <div class="project-card">
+          <span class="project-tag">Platform</span>
+          <p class="project-name">Audit Logs Beta → GA</p>
+          <p class="project-desc">9-month iterative delivery cycle grounded in 30+ customer discovery calls. Removed a top enterprise adoption blocker.</p>
+          <p class="project-result">Delivered enterprise-ready GA for security and compliance buyers</p>
+        </div>
+        <div class="project-card">
+          <span class="project-tag">Cloud</span>
+          <p class="project-name">Audit Log Cloud Destinations</p>
+          <p class="project-desc">Shipped streaming to AWS S3, Azure Blob, and GCS. Established the integration pattern reused by subsequent observability features.</p>
+          <p class="project-result">Unlocked $2.4M+ ARR — Home Depot, Kraft Heinz, Mondelez, Unity, DocuSign</p>
+        </div>
+        <div class="project-card">
+          <span class="project-tag">Enrichment</span>
+          <p class="project-name">Audit Logs Enrichment</p>
+          <p class="project-desc">Added AI Actions traceability, human-readable user attribution, S3 object lock, delivery failure notifications, and fixed-IP egress.</p>
+          <p class="project-result">Closed remaining gaps flagged by procurement and security teams in enterprise reviews</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="role-block">
+      <div class="role-header">
+        <h2 class="role-title">Usage Reporting &amp; Alerting Platform</h2>
+      </div>
+      <p class="role-summary">Made the usage pipeline ITGC/SOX-compliant and reliable — the data foundation for usage-based monetization and proactive customer billing visibility.</p>
+
+      <div class="projects-grid">
+        <div class="project-card">
+          <span class="project-tag">Compliance</span>
+          <p class="project-name">Usage Tracking &amp; Reporting Pipeline Stabilisation</p>
+          <p class="project-desc">Made the pipeline ITGC/SOX-compliant and reliable. Drove the formal handover to the Data org with proper controls in place.</p>
+          <p class="project-result">Enabled $4.8M in usage-overage collection in FY25 previously at risk</p>
+        </div>
+        <div class="project-card">
+          <span class="project-tag">Alerting</span>
+          <p class="project-name">Usage Alerting Platform</p>
+          <p class="project-desc">Built the underlying capability and shipped asset bandwidth alerts as its first feature. Extended alerts across AI Actions, Functions, and API calls, and to internal CSM/AE workflows.</p>
+          <p class="project-result">Reduced surprise billing escalations with proactive overage visibility</p>
+        </div>
+        <div class="project-card">
+          <span class="project-tag">Reporting</span>
+          <p class="project-name">Detailed Asset Bandwidth Reporting</p>
+          <p class="project-desc">Shipped per-asset breakdown including top-25 assets. Equipped customers and CSMs with the data needed to investigate and act on bandwidth overages.</p>
+        </div>
+        <div class="project-card">
+          <span class="project-tag">Monetization</span>
+          <p class="project-name">Cost-Control Capabilities &amp; Service Period Transition</p>
+          <p class="project-desc">Oversaw cross-team product decisions on overage blocking, budget caps, and overage visibility. Led the cross-functional rollout aligning usage metrics with billing periods.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Strengths -->
+  <section class="section" id="strengths">
+    <p class="section-label">Themes &amp; Strengths</p>
+
+    <div class="strengths-list">
+      <div class="strength-item">
+        <p class="strength-name">Enterprise readiness</p>
+        <p class="strength-desc">Multiple shipped initiatives explicitly tied to unlocking or retaining strategic enterprise accounts including Mercedes, Allianz, Home Depot, and DocuSign.</p>
+      </div>
+      <div class="strength-item">
+        <p class="strength-name">Platform thinking</p>
+        <p class="strength-desc">Built reusable platforms — audit logs, usage alerting, admin platform — that subsequent teams build on top of rather than solving point problems.</p>
+      </div>
+      <div class="strength-item">
+        <p class="strength-name">Cross-team execution</p>
+        <p class="strength-desc">Recurring pattern of leading 3–4 team initiatives end-to-end from BRD through delivery and adoption, acting as systems integrator.</p>
+      </div>
+      <div class="strength-item">
+        <p class="strength-name">Quantified impact</p>
+        <p class="strength-desc">$4.8M in protected revenue, $2.4M+ ARR unlocked, plus repeated removal of named enterprise procurement blockers.</p>
+      </div>
+      <div class="strength-item">
+        <p class="strength-name">People leadership</p>
+        <p class="strength-desc">Three-PM team with active hiring, coaching, performance reviews, and compensation ownership across monetization, admin, and observability domains.</p>
+      </div>
+      <div class="strength-item">
+        <p class="strength-name">Discovery-grounded decisions</p>
+        <p class="strength-desc">Grounded major platform bets in deep customer research — audit logs GA involved 30+ discovery calls before committing to scope.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <span>Saurabh Shah · Group Product Manager · Berlin</span>
+    <span>
+      <a href="mailto:saurabh.shah@contentful.com">saurabh.shah@contentful.com</a>
+      &nbsp;·&nbsp;
+      References &amp; detailed artifacts available on request
+    </span>
+  </footer>
+
+</div>
+
+</body>
+</html>
